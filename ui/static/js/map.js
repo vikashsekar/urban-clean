@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", function () {
   const svg = document.getElementById("map-svg");
-  const container = document.getElementById("map-container");
+  const container = document.getElementById("map-container") || document.getElementById("mini-map");
   const detailPanel = document.getElementById("location-details");
   
   let mapData = { nodes: [], edges: [] };
@@ -167,6 +167,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function showDetails(node) {
+      if (!detailPanel) return;
       document.getElementById("detail-name").textContent = node.area || node.name;
       document.getElementById("detail-type").textContent = `Type: ${node.type.toUpperCase()}`;
       let level = 100;

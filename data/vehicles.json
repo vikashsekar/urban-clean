@@ -4,99 +4,11 @@
         "type": "bio-degradable",
         "capacity": 500,
         "status": "en-route",
-        "route": "Collecting Perungudi IT Corridor",
-        "lat": 12.9655,
-        "lon": 80.2456,
-        "available_capacity": 500,
-        "max_capacity": 500,
-        "target_lat": 12.9655,
-        "target_lon": 80.2456,
-        "target_bin_id": "BIN-014",
-        "target_type": "bin",
-        "path_coords": [
-            {
-                "lat": 12.9655,
-                "lon": 80.2456
-            }
-        ]
-    },
-    {
-        "id": "TN-10-AZ-2023",
-        "type": "recyclable",
-        "capacity": 400,
-        "status": "en-route",
-        "route": "Collecting Chromepet Residential Zone",
-        "lat": 12.978659849337257,
-        "lon": 80.1483226844753,
-        "available_capacity": 393.6420099320904,
-        "max_capacity": 400,
-        "target_lat": 12.9516,
-        "target_lon": 80.1446,
-        "target_bin_id": "BIN-016",
-        "target_type": "bin",
-        "path_coords": [
-            {
-                "lat": 12.9516,
-                "lon": 80.1446
-            },
-            {
-                "lat": 12.9516,
-                "lon": 80.1446
-            }
-        ]
-    },
-    {
-        "id": "TN-01-XX-9900",
-        "type": "hazardous",
-        "capacity": 200,
-        "status": "en-route",
-        "route": "Collecting Anna Nagar Residential Area",
-        "lat": 13.085,
-        "lon": 80.2101,
-        "available_capacity": 179.58333919842752,
-        "max_capacity": 200,
-        "target_lat": 13.085,
-        "target_lon": 80.2101,
-        "target_bin_id": "BIN-010",
-        "target_type": "bin",
-        "path_coords": [
-            {
-                "lat": 13.085,
-                "lon": 80.2101
-            }
-        ]
-    },
-    {
-        "id": "TN-02-BM-1100",
-        "type": "e-waste",
-        "capacity": 300,
-        "status": "en-route",
-        "route": "Collecting Chromepet Residential Zone",
-        "lat": 12.9516,
-        "lon": 80.1446,
-        "available_capacity": 72.92272464018758,
-        "max_capacity": 300,
-        "target_lat": 12.9516,
-        "target_lon": 80.1446,
-        "target_bin_id": "BIN-016",
-        "target_type": "bin",
-        "path_coords": [
-            {
-                "lat": 12.9516,
-                "lon": 80.1446
-            }
-        ]
-    },
-    {
-        "id": "TN-07-PQ-5500",
-        "type": "multiple",
-        "capacity": 800,
-        "status": "en-route",
         "route": "Collecting Velachery Residential Area",
-        "lat": 12.9759,
-        "lon": 80.2212,
-        "available_capacity": 457.9513322693989,
-        "max_capacity": 800,
+        "lat": 12.945124313093592,
+        "lon": 80.22392747489779,
+        "available_capacity": 263.52620722615995,
+        "max_capacity": 500,
         "target_lat": 12.9759,
         "target_lon": 80.2212,
         "target_bin_id": "BIN-012",
@@ -105,6 +17,104 @@
             {
                 "lat": 12.9759,
                 "lon": 80.2212
+            },
+            {
+                "lat": 12.9759,
+                "lon": 80.2212
+            }
+        ]
+    },
+    {
+        "id": "TN-10-AZ-2023",
+        "type": "recyclable",
+        "capacity": 400,
+        "status": "en-route",
+        "route": "Heading to Perungudi Transfer Station",
+        "lat": 12.958204234954732,
+        "lon": 80.24361940120704,
+        "available_capacity": 0.0,
+        "max_capacity": 400,
+        "target_lat": 12.9665,
+        "target_lon": 80.2456,
+        "target_type": "segregation",
+        "path_coords": [
+            {
+                "lat": 12.9655,
+                "lon": 80.2456
+            },
+            {
+                "lat": 12.9665,
+                "lon": 80.2456
+            }
+        ]
+    },
+    {
+        "id": "TN-01-XX-9900",
+        "type": "hazardous",
+        "capacity": 200,
+        "status": "en-route",
+        "route": "Collecting Velachery Residential Area",
+        "lat": 12.915241437697864,
+        "lon": 80.22657582496593,
+        "available_capacity": 194.4157510001284,
+        "max_capacity": 200,
+        "target_lat": 12.9759,
+        "target_lon": 80.2212,
+        "target_bin_id": "BIN-012",
+        "target_type": "bin",
+        "path_coords": [
+            {
+                "lat": 12.9759,
+                "lon": 80.2212
+            },
+            {
+                "lat": 12.9759,
+                "lon": 80.2212
+            }
+        ]
+    },
+    {
+        "id": "TN-02-BM-1100",
+        "type": "e-waste",
+        "capacity": 300,
+        "status": "en-route",
+        "route": "Transporting to Adyar Recycling Center",
+        "lat": 13.0067,
+        "lon": 80.257,
+        "available_capacity": 150.0,
+        "max_capacity": 300,
+        "target_lat": 13.0067,
+        "target_lon": 80.257,
+        "target_type": "processing",
+        "path_coords": [
+            {
+                "lat": 13.0067,
+                "lon": 80.257
+            }
+        ]
+    },
+    {
+        "id": "TN-07-PQ-5500",
+        "type": "multiple",
+        "capacity": 800,
+        "status": "en-route",
+        "route": "Collecting T Nagar Commercial Hub",
+        "lat": 13.046647478015911,
+        "lon": 80.2362109984908,
+        "available_capacity": 612.5184533649482,
+        "max_capacity": 800,
+        "target_lat": 13.0418,
+        "target_lon": 80.2341,
+        "target_bin_id": "BIN-011",
+        "target_type": "bin",
+        "path_coords": [
+            {
+                "lat": 13.0418,
+                "lon": 80.2341
+            },
+            {
+                "lat": 13.0418,
+                "lon": 80.2341
             }
         ]
     }

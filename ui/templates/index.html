@@ -22,7 +22,6 @@
         <nav class="nav-menu">
           <li class="nav-item"><a href="/" class="nav-link active"><i class="fas fa-chart-pie"></i><span>Dashboard</span></a></li>
           <li class="nav-item"><a href="/map" class="nav-link"><i class="fas fa-map-marked-alt"></i><span>Live Map</span></a></li>
-          <li class="nav-item"><a href="/input" class="nav-link"><i class="fas fa-plus-circle"></i><span>Add Waste</span></a></li>
           <li class="nav-item"><a href="/fleet" class="nav-link"><i class="fas fa-truck"></i><span>Fleet Status</span></a></li>
           <li class="nav-item"><a href="/plants" class="nav-link"><i class="fas fa-industry"></i><span>Plants</span></a></li>
         </nav>
@@ -62,7 +61,7 @@
               Trucks on Route
               <i class="fas fa-truck-moving" style="color: var(--secondary);"></i>
             </div>
-            <div class="card-value" id="stat-trucks">18</div>
+            <div class="card-value" id="stat-trucks">5</div>
             <div class="card-trend" style="color: var(--text-muted);">
               82% capacity utilized
             </div>
@@ -89,23 +88,23 @@
           </div>
         </section>
 
-        <section style="display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
-          <div class="glass-card" style="padding: 0;">
+        <section style="display: flex; gap: 1.5rem; margin-bottom: 1.5rem;">
+          <div class="glass-card" style="padding: 0; width: 100%;">
             <div style="padding: 1.5rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
               <h3 style="font-size: 1.125rem;">Live Collection Overview</h3>
               <a href="/map" style="color: var(--primary); text-decoration: none; font-size: 0.875rem; font-weight: 600;">Full Map View</a>
             </div>
-            <div id="mini-map" style="height: 400px; background: rgba(0,0,0,0.2); border-bottom-left-radius: 1.25rem; border-bottom-right-radius: 1.25rem;">
+            <div id="mini-map" style="height: 600px; background: rgba(0,0,0,0.2); border-bottom-left-radius: 1.25rem; border-bottom-right-radius: 1.25rem;">
                 <!-- Mini map will be rendered here -->
                 <svg id="map-svg" style="width: 100%; height: 100%;"></svg>
             </div>
           </div>
 
-          <div class="glass-card">
+          <!-- <div class="glass-card">
             <h3 style="font-size: 1.125rem; margin-bottom: 1.5rem;">Priority List</h3>
-            <div class="priority-list" id="priority-list">
+            <div class="priority-list" id="priority-list"> -->
               <!-- Dynamically populated -->
-              <div style="padding: 1rem; background: var(--glass-bg); border-radius: 0.75rem; margin-bottom: 0.75rem; border-left: 4px solid var(--danger);">
+              <!-- <div style="padding: 1rem; background: var(--glass-bg); border-radius: 0.75rem; margin-bottom: 0.75rem; border-left: 4px solid var(--danger);">
                 <div style="display: flex; justify-content: space-between; margin-bottom: 0.25rem;">
                   <span style="font-weight: 600; font-size: 0.875rem;">Apollo Hospital</span>
                   <span style="color: var(--danger); font-size: 0.75rem; font-weight: 700;">CRITICAL</span>
@@ -121,19 +120,19 @@
               </div>
             </div>
             <a href="/dashboard" class="control-btn secondary" style="display: block; text-align: center; text-decoration: none; margin-top: 1rem;">View All Assets</a>
-          </div>
+          </div> -->
         </section>
 
         <section style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
             <div class="glass-card">
                 <h3 style="font-size: 1.125rem; margin-bottom: 1rem;">Fleet Overview</h3>
-                <div id="fleet-status" style="max-height: 200px; overflow-y: auto;">
+                <div id="fleet-status" style="max-height: 350px; overflow-y: auto;">
                     <!-- Summary table populated by JS -->
                 </div>
             </div>
             <div class="glass-card">
                 <h3 style="font-size: 1.125rem; margin-bottom: 1rem;">Processing Status</h3>
-                <div id="plants-status" style="max-height: 200px; overflow-y: auto;">
+                <div id="plants-status" style="max-height: 350px; overflow-y: auto;">
                     <!-- Summary table populated by JS -->
                 </div>
             </div>
@@ -151,9 +150,7 @@
             <div class="glass-card">
                 <h3 style="font-size: 1.125rem; margin-bottom: 1rem;">System Logs</h3>
                 <div id="logs" style="font-family: monospace; font-size: 0.75rem; color: var(--text-muted); height: 110px; overflow-y: auto;">
-                    [09:15:22] BIN-48211 marked as Priority (Emergency)<br>
-                    [09:18:45] TRUCK-002 dispatched to Route 4<br>
-                    [09:20:10] SEED plants optimization algorithm updated
+
                 </div>
             </div>
         </section>

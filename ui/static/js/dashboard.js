@@ -1,5 +1,6 @@
 /* Dashboard Logic for Urban Clean */
 
+let previousCriticalBins = new Set();
 async function fetchStats() {
     try {
         const [binsRes, trucksRes, plantsRes, penRes, notifRes] = await Promise.all([
@@ -16,6 +17,15 @@ async function fetchStats() {
         const penalties = await penRes.json();
         const notifications = await notifRes.json();
 
+        // Live logs for new critical bins
+        const currentCritical = new Set(bins.filter(b => b.current_percentage > 85).map(b => b.id));
+        currentCritical.forEach(id => {
+            if (!previousCriticalBins.has(id)) {
+                addLog(`URGENT: ${id} fill level exceeded 85%. Priority updated.`);
+            }
+        });
+        previousCriticalBins = currentCritical;
+
         updateOverviewStats(bins, trucks, plants);
         updatePriorityList(bins);
         updateFleetTable(trucks);
@@ -29,7 +39,9 @@ async function fetchStats() {
 
 function updateOverviewStats(bins, trucks, plants) {
     document.getElementById("stat-bins").textContent = bins.length;
-    document.getElementById("stat-trucks").textContent = trucks.filter(t => t.status === 'active').length;
+    
+    const activeTrucks = trucks.filter(t => t.status === 'en-route');
+    document.getElementById("stat-trucks").textContent = activeTrucks.length;
     
     // Total waste processed (mock sum)
     const totalProcessed = plants.processing.reduce((acc, p) => acc + p.usage, 0) / 1000;
@@ -38,6 +50,27 @@ function updateOverviewStats(bins, trucks, plants) {
     // Alerts: bins with high fill level
     const criticalBins = bins.filter(b => b.current_percentage > 85).length;
     document.getElementById("stat-alerts").textContent = criticalBins;
+
+    // Update trend texts dynamically
+    const binTrend = document.querySelector("#stat-bins").nextElementSibling;
+    if (binTrend) binTrend.innerHTML = `<i class="fas fa-trash"></i> Tracking ${bins.length} locations`;
+
+    const truckTrend = document.querySelector("#stat-trucks").nextElementSibling;
+    if (truckTrend) {
+        const avgCap = activeTrucks.length > 0 ? (activeTrucks.reduce((sum, t) => sum + ((t.max_capacity - (t.available_capacity || 0)) / t.max_capacity), 0) / activeTrucks.length * 100) : 0;
+        truckTrend.innerHTML = `${Math.round(avgCap)}% average capacity utilized`;
+    }
+
+    const alertsTrend = document.querySelector("#stat-alerts").nextElementSibling;
+    if (alertsTrend) {
+        if (criticalBins > 0) {
+            alertsTrend.className = "card-trend trend-down";
+            alertsTrend.innerHTML = "Requires attention";
+        } else {
+            alertsTrend.className = "card-trend trend-up";
+            alertsTrend.innerHTML = "<i class='fas fa-check-circle'></i> All clear";
+        }
+    }
 }
 
 function updatePriorityList(bins) {
@@ -188,7 +221,9 @@ function addLog(msg) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+    const logsEl = document.getElementById("logs");
+    if (logsEl) logsEl.innerHTML = '';
     fetchStats();
     setInterval(fetchStats, 5000);
-    addLog("Command Center initialized. All modules loaded.");
+    addLog("Command Center initialized. System online.");
 });
