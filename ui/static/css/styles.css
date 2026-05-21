@@ -256,6 +256,9 @@ h1, h2, h3 {
     width: 100%;
     height: 100%;
     background: transparent;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
 }
 
 /* Controls */

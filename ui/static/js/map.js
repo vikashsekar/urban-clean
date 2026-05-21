@@ -24,12 +24,29 @@ document.addEventListener("DOMContentLoaded", function () {
     translate.y = cy - (cy - translate.y) * (newScale / scale);
     scale = newScale;
     updateTransform();
-  });
+  }, { passive: false });
   // Pan with mouse drag
-  svg.addEventListener('mousedown', (e) => { isPanning = true; start.x = e.clientX - translate.x; start.y = e.clientY - translate.y; });
-  svg.addEventListener('mousemove', (e) => { if (!isPanning) return; translate.x = e.clientX - start.x; translate.y = e.clientY - start.y; updateTransform(); });
-  svg.addEventListener('mouseup', () => { isPanning = false; });
-  svg.addEventListener('mouseleave', () => { isPanning = false; });
+  svg.addEventListener('mousedown', (e) => {
+    isPanning = true;
+    start.x = e.clientX - translate.x;
+    start.y = e.clientY - translate.y;
+    e.preventDefault();
+    svg.style.cursor = 'grabbing';
+  });
+  svg.addEventListener('mousemove', (e) => {
+    if (!isPanning) return;
+    translate.x = e.clientX - start.x;
+    translate.y = e.clientY - start.y;
+    updateTransform();
+  });
+  svg.addEventListener('mouseup', () => {
+    isPanning = false;
+    svg.style.cursor = 'grab';
+  });
+  svg.addEventListener('mouseleave', () => {
+    isPanning = false;
+    svg.style.cursor = 'grab';
+  });
   function updateTransform() { g.setAttribute('transform', `translate(${translate.x},${translate.y}) scale(${scale})`); }
 
   
