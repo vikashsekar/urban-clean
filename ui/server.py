@@ -8,6 +8,7 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from utils.storage import load_json, save_json
 from utils.geo import haversine_distance
 from core.models.mapgraph import MapGraph
+from core.routing.shortest_path import find_shortest_path
 from config.settings import ROAD_CLUSTERING_FACTOR
 
 app = Flask(__name__, template_folder='templates', static_folder='static')
@@ -158,13 +159,33 @@ def bins_stats():
     bins_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data', 'raw_bins.json')
     bins = load_json(bins_path)
     
-    modified = False
+    if not bins:
+        locations_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data', 'locations.json')
+        locations = load_json(locations_path)
+        bins = []
+        for i, loc in enumerate(locations):
+            bins.append({
+                "id": f"BIN-{i+1:03d}",
+                "location_id": loc['id'],
+                "waste_type": "bio-degradable" if i % 2 == 0 else "recyclable",
+                "max_capacity": 200 + (i % 5) * 50,
+                "current_capacity": 0.0,
+                "current_percentage": 0.0
+            })
+        modified = True
+
+    import random
     for b in bins:
         if 'current_capacity' not in b:
-            # Initialize with default value for presentation purposes
             b['current_capacity'] = (40 + (hash(b['id']) % 50)) * b['max_capacity'] / 100.0
             modified = True
             
+        # Simulate real-time garbage accumulation
+        added_waste = random.uniform(0.1, 2.5)
+        if b['current_capacity'] + added_waste <= b['max_capacity']:
+            b['current_capacity'] += added_waste
+            modified = True
+        
         b['current_percentage'] = min(100, (b['current_capacity'] / b['max_capacity']) * 100)
     
     if modified:
@@ -172,99 +193,187 @@ def bins_stats():
         
     return jsonify(bins)
 
-@app.route('/api/add-waste', methods=['POST'])
-def add_waste():
-    data = request.json
-    bin_id = data.get('bin_id')
-    volume = float(data.get('volume', 0))
-    
-    if not bin_id or volume <= 0:
-        return jsonify({'success': False, 'error': 'Invalid bin ID or volume'}), 400
-
-    bins_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data', 'raw_bins.json')
-    bins = load_json(bins_path)
-    
-    found = False
-    for b in bins:
-        if b['id'] == bin_id:
-            if 'current_capacity' not in b:
-                b['current_capacity'] = (40 + (hash(b['id']) % 50)) * b['max_capacity'] / 100.0
-            b['current_capacity'] += volume
-            b['current_percentage'] = min(100, (b['current_capacity'] / b['max_capacity']) * 100)
-            found = True
-            break
-            
-    if found:
-        save_json(bins_path, bins)
-        return jsonify({'success': True, 'message': f'Added {volume}kg to {bin_id}'})
-    else:
-        return jsonify({'success': False, 'error': 'Bin not found'}), 404
-
 @app.route('/api/vehicles-stats')
 def vehicles_stats():
     vehicles_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data', 'vehicles.json')
     vehicles = load_json(vehicles_path)
     
-    # Dynamic routing for high priority bins
     bins_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data', 'raw_bins.json')
     bins = load_json(bins_path)
     
     locations_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data', 'locations.json')
     locations = {loc['id']: loc for loc in load_json(locations_path)}
 
+    seg_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data', 'plants', 'segregation_plants.json')
+    seg_plants = load_json(seg_path)
+
+    proc_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data', 'plants', 'processing_plants.json')
+    proc_plants = load_json(proc_path)
+
     for b in bins:
         if 'current_capacity' not in b:
             b['current_capacity'] = (40 + (hash(b['id']) % 50)) * b['max_capacity'] / 100.0
         b['current_percentage'] = min(100, (b['current_capacity'] / b['max_capacity']) * 100)
-    
-    # High priority bins (capacity > 75%)
-    high_priority = sorted([b for b in bins if b['current_percentage'] > 75], 
-                           key=lambda x: x['current_percentage'], reverse=True)
+        
+    def assign_path(v_dict, t_lat, t_lon):
+        if map_graph and locations:
+            closest_start = min(locations.values(), key=lambda l: haversine_distance(v_dict.get('lat', 13.0), v_dict.get('lon', 80.2), l['lat'], l['lon']))
+            closest_end = min(locations.values(), key=lambda l: haversine_distance(t_lat, t_lon, l['lat'], l['lon']))
+            path_nodes, _ = find_shortest_path(map_graph, closest_start['id'], closest_end['id'], locations)
+            
+            path_coords = []
+            for node_id in path_nodes:
+                loc = locations[node_id]
+                path_coords.append({'lat': loc['lat'], 'lon': loc['lon']})
+            path_coords.append({'lat': t_lat, 'lon': t_lon})
+            v_dict['path_coords'] = path_coords
+            
+    # Priority queues
+    high_priority = sorted([b for b in bins if b['current_percentage'] > 70], key=lambda x: x['current_percentage'], reverse=True)
+    medium_priority = sorted([b for b in bins if b['current_percentage'] > 30], key=lambda x: x['current_percentage'], reverse=True)
                            
     assigned_bins = set()
+    active_trucks_count = 0
+    import random
+    
+    # Ensure exactly 5 active trucks at any given time
+    active_vehicles = [v for v in vehicles if v.get('status') != 'terminated']
+    while len(active_vehicles) < 5:
+        new_truck = {
+            "id": f"TN-{random.randint(10,99)}-NEW-{random.randint(1000,9999)}",
+            "type": "multiple",
+            "capacity": 500,
+            "status": "active",
+            "route": "Idle / Patrolling",
+            "lat": 13.0827,
+            "lon": 80.2757,
+            "available_capacity": 500,
+            "max_capacity": 500
+        }
+        vehicles.append(new_truck)
+        active_vehicles.append(new_truck)
+        
+    while len(active_vehicles) > 5:
+        truck_to_terminate = active_vehicles.pop()
+        truck_to_terminate['status'] = 'terminated'
+    
     for v in vehicles:
+        # Migrate json keys
+        if 'available' in v:
+            v['available_capacity'] = v.pop('available')
+            
+        if 'max_capacity' not in v:
+            v['max_capacity'] = v.get('capacity', 500)
+
         if v.get('status') == 'en-route' and 'target_lat' in v and 'target_lon' in v:
-            # Move visually (smooth 10% per tick)
-            v_lat = v.get('lat', 13.0)
-            v_lon = v.get('lon', 80.2)
-            dist_lat = v['target_lat'] - v_lat
-            dist_lon = v['target_lon'] - v_lon
+            active_trucks_count += 1
             
-            # Step size mapping based loosely on earth diff limits
-            v['lat'] = v_lat + (dist_lat * 0.1)
-            v['lon'] = v_lon + (dist_lon * 0.1)
-            
-            # Reached destination handling (roughly < ~100m)
-            dist_abs = (dist_lat**2 + dist_lon**2)**0.5
-            if dist_abs < 0.0015:
-                v['status'] = 'active'
+            if 'path_coords' in v and len(v['path_coords']) > 0:
+                next_pt = v['path_coords'][0]
+                v_lat = v.get('lat', 13.0)
+                v_lon = v.get('lon', 80.2)
+                
+                dist_lat = next_pt['lat'] - v_lat
+                dist_lon = next_pt['lon'] - v_lon
+                dist_abs = (dist_lat**2 + dist_lon**2)**0.5
+                speed = 0.015 # Faster movement
+                
+                if dist_abs <= speed:
+                    v['lat'] = next_pt['lat']
+                    v['lon'] = next_pt['lon']
+                    v['path_coords'].pop(0)
+                else:
+                    v['lat'] = v_lat + (dist_lat / dist_abs) * speed
+                    v['lon'] = v_lon + (dist_lon / dist_abs) * speed
+                    
+            if not v.get('path_coords'):
+                # Reached destination!
                 v['lat'] = v['target_lat']
                 v['lon'] = v['target_lon']
-                v['route'] = 'Routine clear'
                 
-                # Empty the specific critical bin!
-                target_bin_id = v.get('target_bin_id')
-                if target_bin_id:
+                target_type = v.get('target_type')
+                
+                if target_type == 'bin':
+                    target_bin_id = v.get('target_bin_id')
                     for b in bins:
                         if b['id'] == target_bin_id:
-                            b['current_capacity'] = 0.0
-                            b['current_percentage'] = 0.0
+                            waste_amount = b['current_capacity']
+                            # Truck collects waste
+                            if v['available_capacity'] >= waste_amount:
+                                v['available_capacity'] -= waste_amount
+                                b['current_capacity'] = 0.0
+                            else:
+                                b['current_capacity'] -= v['available_capacity']
+                                v['available_capacity'] = 0.0
+                            b['current_percentage'] = min(100, (b['current_capacity'] / b['max_capacity']) * 100)
                             break
                     save_json(bins_path, bins)
-                
-                # Cleanup internal target refs
+                    v['status'] = 'active'
+                    v['route'] = 'Idle / Patrolling'
+
+                elif target_type == 'segregation':
+                    # Unload raw waste
+                    v['available_capacity'] = v['max_capacity']
+                    # Now carry segregated waste to processing plant
+                    v['available_capacity'] -= (v['max_capacity'] * 0.5)
+                    v['status'] = 'active'
+                    v['route'] = 'Unloaded. Awaiting orders.'
+
+                elif target_type == 'processing':
+                    # Terminate waste
+                    v['available_capacity'] = v['max_capacity']
+                    v['status'] = 'active'
+                    v['route'] = 'Waste Terminated. Idle.'
+
                 v.pop('target_lat', None)
                 v.pop('target_lon', None)
                 v.pop('target_bin_id', None)
+                v.pop('target_type', None)
+                v.pop('path_coords', None)
                 
-        elif not high_priority:
+    # Now assign new tasks to idle trucks
+    for v in vehicles:
+        if v.get('status') == 'en-route':
             continue
             
-        else:
+        # Is truck full? Go to segregation plant
+        if v.get('available_capacity', v.get('max_capacity')) < (v.get('max_capacity') * 0.15):
+            available_seg = [p for p in seg_plants if p.get('status') not in ['terminated', 'maintenance'] and p.get('usage', 0) < p.get('capacity', float('inf'))]
+            if not available_seg:
+                available_seg = seg_plants
+            best_seg = min(available_seg, key=lambda p: haversine_distance(v.get('lat', 13.0), v.get('lon', 80.2), p['lat'], p['lon']))
+            v['route'] = f"Heading to {best_seg['name']}"
+            v['status'] = 'en-route'
+            v['target_lat'] = best_seg['lat']
+            v['target_lon'] = best_seg['lon']
+            v['target_type'] = 'segregation'
+            assign_path(v, best_seg['lat'], best_seg['lon'])
+            active_trucks_count += 1
+            continue
+
+        # If truck just left segregation, go to processing
+        if v.get('route') == 'Unloaded. Awaiting orders.':
+            available_proc = [p for p in proc_plants if p.get('status') not in ['terminated', 'maintenance'] and p.get('usage', 0) < p.get('capacity', float('inf'))]
+            if not available_proc:
+                available_proc = proc_plants
+            proc = min(available_proc, key=lambda p: haversine_distance(v.get('lat', 13.0), v.get('lon', 80.2), p['lat'], p['lon']))
+            v['route'] = f"Transporting to {proc['name']}"
+            v['status'] = 'en-route'
+            v['target_lat'] = proc['lat']
+            v['target_lon'] = proc['lon']
+            v['target_type'] = 'processing'
+            assign_path(v, proc['lat'], proc['lon'])
+            active_trucks_count += 1
+            continue
+
+        # Assign bins. Ensure exactly 5 trucks are running
+        candidate_bins = high_priority + medium_priority + [b for b in bins if b['current_percentage'] <= 30]
+        
+        if candidate_bins:
             best_b = None
             best_score = float('inf')
             
-            for b in high_priority:
+            for b in candidate_bins:
                 if b['id'] in assigned_bins:
                     continue
                 loc = locations.get(b['location_id'])
@@ -280,14 +389,16 @@ def vehicles_stats():
                     
             if best_b:
                 loc = locations.get(best_b['location_id'], {})
-                v['route'] = f"Heading to {loc.get('name', 'Priority Bin')}"
+                v['route'] = f"Collecting {loc.get('name', 'Bin')}"
                 v['status'] = 'en-route'
                 v['target_lat'] = loc['lat']
                 v['target_lon'] = loc['lon']
                 v['target_bin_id'] = best_b['id']
+                v['target_type'] = 'bin'
+                assign_path(v, loc['lat'], loc['lon'])
                 assigned_bins.add(best_b['id'])
+                active_trucks_count += 1
                 
-    # Save physical movement to file so it's stateful across requests
     save_json(vehicles_path, vehicles)
     return jsonify(vehicles)
 
@@ -300,6 +411,29 @@ def plants_stats():
         "segregation": load_json(seg_path),
         "processing": load_json(proc_path)
     })
+
+@app.route('/api/penalties')
+def get_penalties():
+    bins_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data', 'raw_bins.json')
+    bins = load_json(bins_path)
+    penalties = []
+    for b in bins:
+        if b.get('current_percentage', 0) > 90:
+            penalties.append({
+                "type": "Overflow Violation", 
+                "source": b['id'], 
+                "amount": f"${int((b.get('current_percentage', 0) - 90) * 10)}", 
+                "status": "Pending"
+            })
+    return jsonify(penalties)
+
+@app.route('/api/notifications')
+def get_notifications():
+    return jsonify([
+        {"message": "Fleet utilization is optimal (3+ active trucks)", "type": "info"},
+        {"message": "Adyar Recycling Center is operating nominally", "type": "success"},
+        {"message": "Manali Hazardous Waste Management in maintenance", "type": "warning"}
+    ])
 
 if __name__ == '__main__':
     generate_map()

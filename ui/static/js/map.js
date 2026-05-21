@@ -42,9 +42,6 @@ document.addEventListener("DOMContentLoaded", function () {
       const trucks = await trucksRes.json();
       const plants = await plantsRes.json();
 
-      // Ensure locations.json is loaded via bins logic if possible, or just use bin coordinates. 
-      // Wait, bins output does not have lat/lon directly. Bins are located at location_id.
-      // We need location lat/lon. But map-data nodes have lat/lon.
       const locDict = {};
       mapData.nodes.forEach(n => locDict[n.id] = n);
 
@@ -52,17 +49,22 @@ document.addEventListener("DOMContentLoaded", function () {
       
       bins.forEach(b => {
         let loc = locDict[b.location_id];
+        let fill = '#28a745'; // Green (Empty/Low)
+        if (b.current_percentage > 75) fill = '#dc3545'; // Red (Full)
+        else if (b.current_percentage >= 40) fill = '#ffc107'; // Yellow (Filling)
+        
         if(loc) dynamicNodes.push({
-          id: b.id, type: 'bin', lat: loc.lat, lon: loc.lon, name: `${loc.name} (${b.current_percentage.toFixed(0)}%)`, area: loc.name, obj: b, emoji: '🗑️'
+          id: b.id, type: 'bin', lat: loc.lat, lon: loc.lon, name: `${loc.name} (${b.current_percentage.toFixed(0)}%)`, area: loc.name, obj: b, color: fill, icon: '\uf1b8' // fa-recycle
         });
       });
 
       trucks.forEach(t => {
-        dynamicNodes.push({id: t.id, type: 'truck', lat: t.lat, lon: t.lon, name: t.id, obj: t, emoji: '🚚'});
+        dynamicNodes.push({id: t.id, type: 'truck', lat: t.lat, lon: t.lon, name: t.id, obj: t, color: '#3b82f6', icon: '\uf4df'}); // fa-truck-moving
       });
 
       plants.segregation.concat(plants.processing).forEach(p => {
-        dynamicNodes.push({id: p.id, type: 'plant', lat: p.lat, lon: p.lon, name: p.name, obj: p, emoji: '🏭'});
+        let isSeg = p.id && p.id.includes('seg');
+        dynamicNodes.push({id: p.id, type: 'plant', lat: p.lat, lon: p.lon, name: p.name, obj: p, color: isSeg ? '#f59e0b' : '#8b5cf6', icon: '\uf275'}); // fa-industry
       });
 
       render();
@@ -75,7 +77,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const sLat = l => h - ((l - bounds.minLat) / (bounds.maxLat - bounds.minLat)) * h;
     const sLon = l => ((l - bounds.minLon) / (bounds.maxLon - bounds.minLon)) * w;
 
-    // Edges
+    // Edges (Pulse lines)
     mapData.edges.forEach(e => {
       const src = mapData.nodes.find(n => n.id === e.source);
       const tgt = mapData.nodes.find(n => n.id === e.target);
@@ -83,34 +85,80 @@ document.addEventListener("DOMContentLoaded", function () {
         let line = document.createElementNS("http://www.w3.org/2000/svg", "line");
         line.setAttribute("x1", sLon(src.lon)); line.setAttribute("y1", sLat(src.lat));
         line.setAttribute("x2", sLon(tgt.lon)); line.setAttribute("y2", sLat(tgt.lat));
-        line.setAttribute("stroke", "rgba(255,255,255,0.05)");
-        line.setAttribute("stroke-width", "2");
+        line.classList.add('edge');
         svg.appendChild(line);
       }
     });
 
+    // Active Truck Routes
+    dynamicNodes.filter(n => n.type === 'truck' && n.obj.status === 'en-route' && n.obj.path_coords && n.obj.path_coords.length > 0).forEach(t => {
+      let polyline = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+      let points = `${sLon(t.lon)},${sLat(t.lat)} `;
+      t.obj.path_coords.forEach(p => {
+          points += `${sLon(p.lon)},${sLat(p.lat)} `;
+      });
+      polyline.setAttribute("points", points.trim());
+      polyline.classList.add('edge');
+      polyline.style.stroke = t.color;
+      polyline.style.strokeOpacity = 0.8;
+      polyline.style.strokeWidth = 2.5;
+      polyline.style.strokeDasharray = '6 4';
+      polyline.style.fill = 'none';
+      polyline.style.animation = 'flow 2s linear infinite';
+      svg.appendChild(polyline);
+    });
+
     dynamicNodes.filter(n => activeLayers[n.type + 's']).forEach(n => {
       let g = document.createElementNS("http://www.w3.org/2000/svg", "g");
-      g.style.cursor = 'pointer';
-      g.style.transition = 'transform 0.5s ease'; // Smooth movement
+      g.classList.add('node');
+      g.classList.add('node-group');
+      g.style.transition = 'transform 0.5s cubic-bezier(0.4, 0, 0.2, 1)';
       g.setAttribute('transform', `translate(${sLon(n.lon)}, ${sLat(n.lat)})`);
       
+      // Glow background
+      let circleGlow = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      circleGlow.setAttribute("r", n.type === 'plant' ? "18" : "14");
+      circleGlow.setAttribute("fill", n.color);
+      circleGlow.setAttribute("opacity", "0.2");
+      circleGlow.style.filter = "blur(4px)";
+      g.appendChild(circleGlow);
+      
+      // Node circle
+      let circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      circle.setAttribute("r", n.type === 'plant' ? "14" : "10");
+      circle.setAttribute("fill", "#1e293b"); // Slate 800
+      circle.setAttribute("stroke", n.color);
+      circle.setAttribute("stroke-width", "2");
+      g.appendChild(circle);
+
+      // Icon (FontAwesome via text element)
       let text = document.createElementNS("http://www.w3.org/2000/svg", "text");
-      text.textContent = n.emoji;
-      text.setAttribute('font-size', n.type === 'plant' ? '24' : '20');
+      text.textContent = n.icon;
+      text.setAttribute('font-family', '"Font Awesome 6 Free"');
+      text.setAttribute('font-weight', '900');
+      text.setAttribute('font-size', n.type === 'plant' ? '12' : '10');
+      text.setAttribute('fill', n.color);
       text.setAttribute('text-anchor', 'middle');
-      text.setAttribute('y', '5'); // Vertically center a bit
+      text.setAttribute('dominant-baseline', 'central');
+      text.setAttribute('y', '1');
       g.appendChild(text);
 
+      // Label background
+      let labelBg = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+      labelBg.setAttribute('x', '-50');
+      labelBg.setAttribute('y', '18');
+      labelBg.setAttribute('width', '100');
+      labelBg.setAttribute('height', '18');
+      labelBg.setAttribute('rx', '4');
+      labelBg.classList.add('node-label-bg');
+      g.appendChild(labelBg);
+
+      // Label
       let label = document.createElementNS("http://www.w3.org/2000/svg", "text");
-      label.textContent = n.name;
-      label.setAttribute('y', '25');
+      label.textContent = n.name.length > 15 ? n.name.substring(0, 15) + '...' : n.name;
+      label.setAttribute('y', '30');
       label.setAttribute('text-anchor', 'middle');
-      label.setAttribute('fill', 'white');
-      label.setAttribute('font-size', '10');
-      label.setAttribute('paint-order', 'stroke');
-      label.setAttribute('stroke', '#111');
-      label.setAttribute('stroke-width', '3px');
+      label.classList.add('node-label');
       g.appendChild(label);
 
       g.addEventListener('click', () => showDetails(n));
@@ -120,14 +168,20 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function showDetails(node) {
       document.getElementById("detail-name").textContent = node.area || node.name;
-      document.getElementById("detail-type").textContent = `Type: ${node.type}`;
+      document.getElementById("detail-type").textContent = `Type: ${node.type.toUpperCase()}`;
       let level = 100;
-      if (node.type === 'bin') level = node.obj.current_percentage;
-      if (node.type === 'truck') level = ((node.obj.capacity - node.obj.available) / node.obj.capacity) * 100;
-      if (node.type === 'plant') level = (node.obj.usage / node.obj.capacity) * 100;
+      if (node.type === 'bin') level = node.obj.current_percentage || 0;
+      if (node.type === 'truck') level = ((node.obj.max_capacity - (node.obj.available_capacity || node.obj.max_capacity)) / node.obj.max_capacity) * 100;
+      if (node.type === 'plant') level = ((node.obj.max_capacity - (node.obj.available_capacity || node.obj.max_capacity)) / node.obj.max_capacity) * 100;
       
-      document.getElementById("detail-level").textContent = `${level.toFixed(1)}%`;
-      document.getElementById("detail-progress").style.width = `${level.toFixed(1)}%`;
+      // Update styling based on severity
+      const progressFill = document.getElementById("detail-progress");
+      if (level > 80) progressFill.style.background = 'var(--danger)';
+      else if (level > 50) progressFill.style.background = 'var(--accent)';
+      else progressFill.style.background = 'var(--primary)';
+
+      document.getElementById("detail-level").textContent = `${level.toFixed(1)}% Usage`;
+      progressFill.style.width = `${level.toFixed(1)}%`;
       detailPanel.style.display = "block";
   }
 

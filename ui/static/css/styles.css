@@ -170,35 +170,42 @@ h1, h2, h3 {
 #map-container {
     width: 100%;
     height: 100%;
-    background-color: #f8fafc;
+    background-color: var(--bg-dark);
     background-image: 
-        linear-gradient(rgba(226, 232, 240, 0.5) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(226, 232, 240, 0.5) 1px, transparent 1px);
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
     background-size: 40px 40px;
     position: relative;
     overflow: hidden;
 }
 
+.map-glow {
+    filter: drop-shadow(0 0 8px currentColor);
+}
+
 .node {
     cursor: pointer;
-    transition: opacity 0.2s;
-    filter: drop-shadow(0 0 4px rgba(255,255,255,0.2));
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .node:hover {
-    opacity: 0.8;
+    transform: scale(1.2);
+    z-index: 10;
 }
 
 .edge {
-    stroke-dasharray: 4;
-    animation: flow 20s linear infinite;
-    stroke-opacity: 0.4;
+    stroke: rgba(255, 255, 255, 0.1);
+    stroke-width: 1.5;
+    stroke-dasharray: 6 4;
+    animation: flow 30s linear infinite;
 }
 
 @keyframes flow {
-    from { stroke-dashoffset: 200; }
+    from { stroke-dashoffset: 1000; }
     to { stroke-dashoffset: 0; }
 }
+
+
 
 /* Node Colors - High Contrast for Light Theme */
 .node.collection_point { 
@@ -227,30 +234,28 @@ h1, h2, h3 {
 }
 
 .node-label {
-    fill: #1e293b; /* Slate 800 */
+    fill: var(--text-main);
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 500;
     pointer-events: none;
-    opacity: 0.7; /* Always visible but subtle */
+    opacity: 0.8;
     transition: opacity 0.2s;
-    text-shadow: 0 0 4px rgba(255,255,255,1);
+}
+
+.node-label-bg {
+    fill: var(--bg-dark);
+    fill-opacity: 0.7;
 }
 
 .node-group:hover .node-label {
     opacity: 1;
+    font-weight: 700;
 }
 
 #map-svg {
     width: 100%;
     height: 100%;
     background: transparent;
-}
-
-.edge {
-    stroke: #64748b; /* Slate 500 */
-    stroke-opacity: 0.15;
-    stroke-dasharray: 4;
-    animation: flow 20s linear infinite;
 }
 
 /* Controls */

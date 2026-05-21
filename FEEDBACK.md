@@ -1,0 +1,6 @@
+- exactly 5 trucks at any given time
+- if a truck is terminated (full or breakdown) assign another truck
+- if a plant is terminated (full or breakdown) re-route to nearest plant
+- bins should be shown at all times in map. use better icons for bins.
+- bins can show different colors based on load (green, yellow, red)
+- use better icons for trucks too

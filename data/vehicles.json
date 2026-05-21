@@ -3,50 +3,105 @@
         "id": "TN-09-CW-1022",
         "type": "bio-degradable",
         "capacity": 500,
-        "available": 320,
-        "status": "active",
-        "route": "Routine clear",
-        "lat": 12.9516,
-        "lon": 80.1446
+        "status": "en-route",
+        "route": "Collecting Perungudi IT Corridor",
+        "lat": 12.9655,
+        "lon": 80.2456,
+        "available_capacity": 500,
+        "max_capacity": 500,
+        "target_lat": 12.9655,
+        "target_lon": 80.2456,
+        "target_bin_id": "BIN-014",
+        "target_type": "bin",
+        "path_coords": [
+            {
+                "lat": 12.9655,
+                "lon": 80.2456
+            }
+        ]
     },
     {
         "id": "TN-10-AZ-2023",
         "type": "recyclable",
         "capacity": 400,
-        "available": 150,
-        "status": "active",
-        "route": "Routine clear",
-        "lat": 12.9516,
-        "lon": 80.1446
+        "status": "en-route",
+        "route": "Collecting Koyambedu Bus Terminus (CMBT)",
+        "lat": 13.0695,
+        "lon": 80.2085,
+        "available_capacity": 400,
+        "max_capacity": 400,
+        "target_lat": 13.0695,
+        "target_lon": 80.2085,
+        "target_bin_id": "BIN-006",
+        "target_type": "bin",
+        "path_coords": [
+            {
+                "lat": 13.0695,
+                "lon": 80.2085
+            }
+        ]
     },
     {
         "id": "TN-01-XX-9900",
         "type": "hazardous",
         "capacity": 200,
-        "available": 200,
-        "status": "active",
-        "route": "Routine clear",
-        "lat": 12.9516,
-        "lon": 80.1446
+        "status": "en-route",
+        "route": "Collecting Royapuram Fishing Harbour",
+        "lat": 13.1135,
+        "lon": 80.295,
+        "available_capacity": 200,
+        "max_capacity": 200,
+        "target_lat": 13.1135,
+        "target_lon": 80.295,
+        "target_bin_id": "BIN-017",
+        "target_type": "bin",
+        "path_coords": [
+            {
+                "lat": 13.1135,
+                "lon": 80.295
+            }
+        ]
     },
     {
         "id": "TN-02-BM-1100",
         "type": "e-waste",
         "capacity": 300,
-        "available": 50,
-        "status": "active",
-        "route": "Routine clear",
-        "lat": 12.9516,
-        "lon": 80.1446
+        "status": "en-route",
+        "route": "Collecting Mylapore Kapaleeshwarar Temple Area",
+        "lat": 13.0339,
+        "lon": 80.2696,
+        "available_capacity": 50,
+        "max_capacity": 300,
+        "target_lat": 13.0339,
+        "target_lon": 80.2696,
+        "target_bin_id": "BIN-018",
+        "target_type": "bin",
+        "path_coords": [
+            {
+                "lat": 13.0339,
+                "lon": 80.2696
+            }
+        ]
     },
     {
         "id": "TN-07-PQ-5500",
         "type": "multiple",
         "capacity": 800,
-        "available": 600,
-        "status": "active",
-        "route": "Routine clear",
-        "lat": 12.9516,
-        "lon": 80.1446
+        "status": "en-route",
+        "route": "Collecting Chennai Central Railway Station",
+        "lat": 13.0827,
+        "lon": 80.2757,
+        "available_capacity": 600,
+        "max_capacity": 800,
+        "target_lat": 13.0827,
+        "target_lon": 80.2757,
+        "target_bin_id": "BIN-005",
+        "target_type": "bin",
+        "path_coords": [
+            {
+                "lat": 13.0827,
+                "lon": 80.2757
+            }
+        ]
     }
 ]

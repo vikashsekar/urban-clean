@@ -2,20 +2,26 @@
 
 async function fetchStats() {
     try {
-        const [binsRes, trucksRes, plantsRes] = await Promise.all([
+        const [binsRes, trucksRes, plantsRes, penRes, notifRes] = await Promise.all([
             fetch('/api/bins-stats'),
             fetch('/api/vehicles-stats'),
-            fetch('/api/plants-stats')
+            fetch('/api/plants-stats'),
+            fetch('/api/penalties'),
+            fetch('/api/notifications')
         ]);
 
         const bins = await binsRes.json();
         const trucks = await trucksRes.json();
         const plants = await plantsRes.json();
+        const penalties = await penRes.json();
+        const notifications = await notifRes.json();
 
         updateOverviewStats(bins, trucks, plants);
         updatePriorityList(bins);
         updateFleetTable(trucks);
         updatePlantsTable(plants);
+        updatePenaltiesList(penalties);
+        updateNotificationsList(notifications);
     } catch (error) {
         console.error("Error fetching stats:", error);
     }
@@ -74,7 +80,7 @@ function updateFleetTable(trucks) {
                         <td style="padding: 1rem 0;">${t.id}</td>
                         <td>${t.type}</td>
                         <td><span class="dot ${t.status === 'active' ? 'dot-green' : 'dot-amber'}"></span> ${t.status}</td>
-                        <td>${Math.round((1 - t.available/t.capacity) * 100)}%</td>
+                        <td>${Math.round((1 - (t.available_capacity !== undefined ? t.available_capacity : t.available)/(t.max_capacity !== undefined ? t.max_capacity : t.capacity)) * 100)}%</td>
                     </tr>
                 `).join('')}
             </tbody>
@@ -110,6 +116,50 @@ function updatePlantsTable(plants) {
             </tbody>
         </table>
     `;
+}
+
+function updatePenaltiesList(penalties) {
+    const list = document.getElementById("penalties-list");
+    if (!list) return;
+    
+    if (penalties.length === 0) {
+        list.innerHTML = '<div style="color: var(--text-muted); text-align: center; padding: 2rem;">No active penalties.</div>';
+        return;
+    }
+
+    list.innerHTML = penalties.map(p => `
+        <div style="padding: 1rem; background: var(--glass-bg); border-radius: 0.75rem; border-left: 4px solid var(--danger);">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 0.25rem;">
+                <span style="font-weight: 600; font-size: 0.875rem;">${p.type}</span>
+                <span style="color: var(--danger); font-size: 0.875rem; font-weight: 700;">${p.amount}</span>
+            </div>
+            <div style="font-size: 0.75rem; color: var(--text-muted);">Source: ${p.source} • Status: ${p.status}</div>
+        </div>
+    `).join('');
+}
+
+function updateNotificationsList(notifications) {
+    const list = document.getElementById("notifications-list");
+    if (!list) return;
+    
+    if (notifications.length === 0) {
+        list.innerHTML = '<div style="color: var(--text-muted); text-align: center; padding: 2rem;">No new notifications.</div>';
+        return;
+    }
+
+    list.innerHTML = notifications.map(n => {
+        let color = 'var(--primary)';
+        if (n.type === 'warning') color = 'var(--accent)';
+        if (n.type === 'danger') color = 'var(--danger)';
+        if (n.type === 'info') color = 'var(--secondary)';
+        
+        return `
+        <div style="padding: 0.75rem 1rem; background: var(--glass-bg); border-radius: 0.75rem; display: flex; gap: 1rem; align-items: center; margin-bottom: 0.5rem;">
+            <div style="width: 8px; height: 8px; border-radius: 50%; background: ${color}; box-shadow: 0 0 8px ${color}; flex-shrink: 0;"></div>
+            <div style="font-size: 0.875rem; color: var(--text-main);">${n.message}</div>
+        </div>
+        `;
+    }).join('');
 }
 
 function simulateCheckup() {
