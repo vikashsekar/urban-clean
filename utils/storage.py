@@ -18,8 +18,15 @@ def load_json(path: str) -> list[object]:
 
 
 def save_json(path: str, data: object):
-    with open(path, "w") as file:
-        json.dump(data, file, indent=4)
+    temp_path = path + ".tmp"
+    try:
+        with open(temp_path, "w") as file:
+            json.dump(data, file, indent=4)
+        os.replace(temp_path, path)
+    except Exception as e:
+        if os.path.exists(temp_path):
+            os.remove(temp_path)
+        raise e
 
 
 def remove_from_json(target_id: str, path: str) -> bool:

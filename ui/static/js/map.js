@@ -102,25 +102,40 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function render() {
-    svg.innerHTML = "";
     const w = container.clientWidth, h = container.clientHeight;
     const sLat = l => h - ((l - bounds.minLat) / (bounds.maxLat - bounds.minLat)) * h;
     const sLon = l => ((l - bounds.minLon) / (bounds.maxLon - bounds.minLon)) * w;
 
-    // Edges (Pulse lines)
-    mapData.edges.forEach(e => {
-      const src = mapData.nodes.find(n => n.id === e.source);
-      const tgt = mapData.nodes.find(n => n.id === e.target);
-      if(src && tgt) {
-        let line = document.createElementNS("http://www.w3.org/2000/svg", "line");
-        line.setAttribute("x1", sLon(src.lon)); line.setAttribute("y1", sLat(src.lat));
-        line.setAttribute("x2", sLon(tgt.lon)); line.setAttribute("y2", sLat(tgt.lat));
-        line.classList.add('edge');
-        svg.appendChild(line);
-      }
-    });
+    // 1. Render Static Edges (only if they aren't already rendered)
+    let staticEdgesGroup = g.querySelector('#static-edges');
+    if (!staticEdgesGroup) {
+      staticEdgesGroup = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      staticEdgesGroup.setAttribute("id", "static-edges");
+      g.appendChild(staticEdgesGroup);
+      
+      mapData.edges.forEach(e => {
+        const src = mapData.nodes.find(n => n.id === e.source);
+        const tgt = mapData.nodes.find(n => n.id === e.target);
+        if(src && tgt) {
+          let line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+          line.setAttribute("x1", sLon(src.lon)); line.setAttribute("y1", sLat(src.lat));
+          line.setAttribute("x2", sLon(tgt.lon)); line.setAttribute("y2", sLat(tgt.lat));
+          line.classList.add('edge');
+          staticEdgesGroup.appendChild(line);
+        }
+      });
+    }
 
-    // Active Truck Routes
+    // 2. Render Active Truck Routes (Polylines)
+    let routesGroup = g.querySelector('#truck-routes');
+    if (routesGroup) {
+      routesGroup.innerHTML = "";
+    } else {
+      routesGroup = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      routesGroup.setAttribute("id", "truck-routes");
+      g.appendChild(routesGroup);
+    }
+
     dynamicNodes.filter(n => n.type === 'truck' && n.obj.status === 'en-route' && n.obj.path_coords && n.obj.path_coords.length > 0).forEach(t => {
       let polyline = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
       let points = `${sLon(t.lon)},${sLat(t.lat)} `;
@@ -135,64 +150,110 @@ document.addEventListener("DOMContentLoaded", function () {
       polyline.style.strokeDasharray = '6 4';
       polyline.style.fill = 'none';
       polyline.style.animation = 'flow 2s linear infinite';
-      svg.appendChild(polyline);
+      routesGroup.appendChild(polyline);
     });
 
+    // 3. Render/Update Dynamic Nodes
+    let nodesGroup = g.querySelector('#nodes-group');
+    if (!nodesGroup) {
+      nodesGroup = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      nodesGroup.setAttribute("id", "nodes-group");
+      g.appendChild(nodesGroup);
+    }
+
+    const currentIds = new Set();
+    
     dynamicNodes.filter(n => activeLayers[n.type + 's']).forEach(n => {
-      let g = document.createElementNS("http://www.w3.org/2000/svg", "g");
-      g.classList.add('node');
-      g.classList.add('node-group');
-      g.style.transition = 'transform 0.5s cubic-bezier(0.4, 0, 0.2, 1)';
-      g.setAttribute('transform', `translate(${sLon(n.lon)}, ${sLat(n.lat)})`);
+      const elementId = `node-${n.id.replace(/[^a-zA-Z0-9_-]/g, '_')}`;
+      currentIds.add(elementId);
       
-      // Glow background
-      let circleGlow = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-      circleGlow.setAttribute("r", n.type === 'plant' ? "18" : "14");
-      circleGlow.setAttribute("fill", n.color);
-      circleGlow.setAttribute("opacity", "0.2");
-      circleGlow.style.filter = "blur(4px)";
-      g.appendChild(circleGlow);
-      
-      // Node circle
-      let circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-      circle.setAttribute("r", n.type === 'plant' ? "14" : "10");
-      circle.setAttribute("fill", "#1e293b"); // Slate 800
-      circle.setAttribute("stroke", n.color);
-      circle.setAttribute("stroke-width", "2");
-      g.appendChild(circle);
+      let nodeEl = nodesGroup.querySelector(`#${elementId}`);
+      if (nodeEl) {
+        // Update position and color
+        nodeEl.setAttribute('transform', `translate(${sLon(n.lon)}, ${sLat(n.lat)})`);
+        
+        let circleGlow = nodeEl.querySelector('.circle-glow');
+        if (circleGlow) circleGlow.setAttribute("fill", n.color);
+        
+        let circle = nodeEl.querySelector('.main-circle');
+        if (circle) circle.setAttribute("stroke", n.color);
+        
+        let iconText = nodeEl.querySelector('.icon-text');
+        if (iconText) iconText.setAttribute('fill', n.color);
+        
+        let labelText = nodeEl.querySelector('.node-label');
+        if (labelText) labelText.textContent = n.name.length > 15 ? n.name.substring(0, 15) + '...' : n.name;
+        
+        // Update stored reference and click listener
+        nodeEl.onclick = () => showDetails(n);
+      } else {
+        // Create new node group
+        nodeEl = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        nodeEl.setAttribute('id', elementId);
+        nodeEl.classList.add('node');
+        nodeEl.classList.add('node-group');
+        nodeEl.style.transition = 'transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1)';
+        nodeEl.setAttribute('transform', `translate(${sLon(n.lon)}, ${sLat(n.lat)})`);
+        
+        // Glow background
+        let circleGlow = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        circleGlow.classList.add('circle-glow');
+        circleGlow.setAttribute("r", n.type === 'plant' ? "18" : "14");
+        circleGlow.setAttribute("fill", n.color);
+        circleGlow.setAttribute("opacity", "0.2");
+        circleGlow.style.filter = "blur(4px)";
+        nodeEl.appendChild(circleGlow);
+        
+        // Node circle
+        let circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        circle.classList.add('main-circle');
+        circle.setAttribute("r", n.type === 'plant' ? "14" : "10");
+        circle.setAttribute("fill", "#1e293b"); // Slate 800
+        circle.setAttribute("stroke", n.color);
+        circle.setAttribute("stroke-width", "2");
+        nodeEl.appendChild(circle);
 
-      // Icon (FontAwesome via text element)
-      let text = document.createElementNS("http://www.w3.org/2000/svg", "text");
-      text.textContent = n.icon;
-      text.setAttribute('font-family', '"Font Awesome 6 Free"');
-      text.setAttribute('font-weight', '900');
-      text.setAttribute('font-size', n.type === 'plant' ? '12' : '10');
-      text.setAttribute('fill', n.color);
-      text.setAttribute('text-anchor', 'middle');
-      text.setAttribute('dominant-baseline', 'central');
-      text.setAttribute('y', '1');
-      g.appendChild(text);
+        // Icon (FontAwesome via text element)
+        let text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        text.classList.add('icon-text');
+        text.textContent = n.icon;
+        text.setAttribute('font-family', '"Font Awesome 6 Free"');
+        text.setAttribute('font-weight', '900');
+        text.setAttribute('font-size', n.type === 'plant' ? '12' : '10');
+        text.setAttribute('fill', n.color);
+        text.setAttribute('text-anchor', 'middle');
+        text.setAttribute('dominant-baseline', 'central');
+        text.setAttribute('y', '1');
+        nodeEl.appendChild(text);
 
-      // Label background
-      let labelBg = document.createElementNS("http://www.w3.org/2000/svg", "rect");
-      labelBg.setAttribute('x', '-50');
-      labelBg.setAttribute('y', '18');
-      labelBg.setAttribute('width', '100');
-      labelBg.setAttribute('height', '18');
-      labelBg.setAttribute('rx', '4');
-      labelBg.classList.add('node-label-bg');
-      g.appendChild(labelBg);
+        // Label background
+        let labelBg = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        labelBg.setAttribute('x', '-50');
+        labelBg.setAttribute('y', '18');
+        labelBg.setAttribute('width', '100');
+        labelBg.setAttribute('height', '18');
+        labelBg.setAttribute('rx', '4');
+        labelBg.classList.add('node-label-bg');
+        nodeEl.appendChild(labelBg);
 
-      // Label
-      let label = document.createElementNS("http://www.w3.org/2000/svg", "text");
-      label.textContent = n.name.length > 15 ? n.name.substring(0, 15) + '...' : n.name;
-      label.setAttribute('y', '30');
-      label.setAttribute('text-anchor', 'middle');
-      label.classList.add('node-label');
-      g.appendChild(label);
+        // Label
+        let label = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        label.classList.add('node-label');
+        label.textContent = n.name.length > 15 ? n.name.substring(0, 15) + '...' : n.name;
+        label.setAttribute('y', '30');
+        label.setAttribute('text-anchor', 'middle');
+        nodeEl.appendChild(label);
 
-      g.addEventListener('click', () => showDetails(n));
-      svg.appendChild(g);
+        nodeEl.addEventListener('click', () => showDetails(n));
+        nodesGroup.appendChild(nodeEl);
+      }
+    });
+
+    // Remove nodes that are no longer active
+    Array.from(nodesGroup.children).forEach(child => {
+      if (!currentIds.has(child.getAttribute('id'))) {
+        nodesGroup.removeChild(child);
+      }
     });
   }
 

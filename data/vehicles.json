@@ -4,23 +4,23 @@
         "type": "bio-degradable",
         "capacity": 500,
         "status": "en-route",
-        "route": "Collecting Anna Nagar Residential Area",
-        "lat": 13.0695,
-        "lon": 80.2085,
-        "available_capacity": 500,
+        "route": "Collecting T Nagar Commercial Hub",
+        "lat": 13.05848404903683,
+        "lon": 80.21868080666633,
+        "available_capacity": 125.8628046192223,
         "max_capacity": 500,
-        "target_lat": 13.085,
-        "target_lon": 80.2101,
-        "target_bin_id": "BIN-010",
+        "target_lat": 13.0418,
+        "target_lon": 80.2341,
+        "target_bin_id": "BIN-011",
         "target_type": "bin",
         "path_coords": [
             {
-                "lat": 13.085,
-                "lon": 80.2101
+                "lat": 13.0418,
+                "lon": 80.2341
             },
             {
-                "lat": 13.085,
-                "lon": 80.2101
+                "lat": 13.0418,
+                "lon": 80.2341
             }
         ]
     },
@@ -29,19 +29,23 @@
         "type": "recyclable",
         "capacity": 400,
         "status": "en-route",
-        "route": "Collecting Anna Nagar Residential Area",
-        "lat": 13.085,
-        "lon": 80.2101,
-        "available_capacity": 282.9541903432543,
+        "route": "Collecting Marina Beach",
+        "lat": 13.051089689589398,
+        "lon": 80.27966684414461,
+        "available_capacity": 207.9922528374602,
         "max_capacity": 400,
-        "target_lat": 13.085,
-        "target_lon": 80.2101,
-        "target_bin_id": "BIN-010",
+        "target_lat": 13.05,
+        "target_lon": 80.2824,
+        "target_bin_id": "BIN-007",
         "target_type": "bin",
         "path_coords": [
             {
-                "lat": 13.085,
-                "lon": 80.2101
+                "lat": 13.05,
+                "lon": 80.2824
+            },
+            {
+                "lat": 13.05,
+                "lon": 80.2824
             }
         ]
     },
@@ -50,19 +54,27 @@
         "type": "hazardous",
         "capacity": 200,
         "status": "en-route",
-        "route": "Collecting Koyambedu Bus Terminus (CMBT)",
-        "lat": 13.0695,
-        "lon": 80.2085,
-        "available_capacity": 200,
+        "route": "Collecting T Nagar Commercial Hub",
+        "lat": 13.01784172029062,
+        "lon": 80.22914569927346,
+        "available_capacity": 44.48724800985741,
         "max_capacity": 200,
-        "target_lat": 13.0695,
-        "target_lon": 80.2085,
-        "target_bin_id": "BIN-006",
+        "target_lat": 13.0418,
+        "target_lon": 80.2341,
+        "target_bin_id": "BIN-011",
         "target_type": "bin",
         "path_coords": [
             {
-                "lat": 13.0695,
-                "lon": 80.2085
+                "lat": 13.0213,
+                "lon": 80.2205
+            },
+            {
+                "lat": 13.0418,
+                "lon": 80.2341
+            },
+            {
+                "lat": 13.0418,
+                "lon": 80.2341
             }
         ]
     },
@@ -71,23 +83,31 @@
         "type": "e-waste",
         "capacity": 300,
         "status": "en-route",
-        "route": "Collecting Anna Nagar Residential Area",
-        "lat": 13.08442071629659,
-        "lon": 80.21004020297255,
-        "available_capacity": 300,
+        "route": "Collecting Marina Beach",
+        "lat": 13.0878,
+        "lon": 80.2837,
+        "available_capacity": 50.72098919195041,
         "max_capacity": 300,
-        "target_lat": 13.085,
-        "target_lon": 80.2101,
-        "target_bin_id": "BIN-010",
+        "target_lat": 13.05,
+        "target_lon": 80.2824,
+        "target_bin_id": "BIN-007",
         "target_type": "bin",
         "path_coords": [
             {
-                "lat": 13.085,
-                "lon": 80.2101
+                "lat": 13.0827,
+                "lon": 80.2757
             },
             {
-                "lat": 13.085,
-                "lon": 80.2101
+                "lat": 13.0796,
+                "lon": 80.2752
+            },
+            {
+                "lat": 13.05,
+                "lon": 80.2824
+            },
+            {
+                "lat": 13.05,
+                "lon": 80.2824
             }
         ]
     },
@@ -96,23 +116,23 @@
         "type": "multiple",
         "capacity": 800,
         "status": "en-route",
-        "route": "Collecting Nungambakkam Commercial Area",
-        "lat": 13.065589611701707,
-        "lon": 80.22298132809367,
-        "available_capacity": 690.059585889128,
+        "route": "Collecting Perambur Residential Zone",
+        "lat": 13.118870004870717,
+        "lon": 80.25032155947567,
+        "available_capacity": 595.1017142940309,
         "max_capacity": 800,
-        "target_lat": 13.0604,
-        "target_lon": 80.2422,
-        "target_bin_id": "BIN-024",
+        "target_lat": 13.121,
+        "target_lon": 80.2326,
+        "target_bin_id": "BIN-025",
         "target_type": "bin",
         "path_coords": [
             {
-                "lat": 13.0604,
-                "lon": 80.2422
+                "lat": 13.121,
+                "lon": 80.2326
             },
             {
-                "lat": 13.0604,
-                "lon": 80.2422
+                "lat": 13.121,
+                "lon": 80.2326
             }
         ]
     }

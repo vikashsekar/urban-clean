@@ -4,199 +4,199 @@
         "location_id": "LOC-24022026-48291",
         "waste_type": "bio-degradable",
         "max_capacity": 200,
-        "current_capacity": 23.09223319807583,
-        "current_percentage": 11.546116599037916
+        "current_capacity": 10.494844363235508,
+        "current_percentage": 5.247422181617754
     },
     {
         "id": "BIN-002",
         "location_id": "LOC-24022026-73915",
         "waste_type": "recyclable",
         "max_capacity": 250,
-        "current_capacity": 29.083629271393512,
-        "current_percentage": 11.633451708557404
+        "current_capacity": 21.686803391248855,
+        "current_percentage": 8.674721356499541
     },
     {
         "id": "BIN-003",
         "location_id": "LOC-24022026-15842",
         "waste_type": "bio-degradable",
         "max_capacity": 300,
-        "current_capacity": 16.734822983762935,
-        "current_percentage": 5.578274327920978
+        "current_capacity": 17.584911221987255,
+        "current_percentage": 5.861637073995752
     },
     {
         "id": "BIN-004",
         "location_id": "LOC-24022026-96427",
         "waste_type": "recyclable",
         "max_capacity": 350,
-        "current_capacity": 53.732429002508454,
-        "current_percentage": 15.352122572145271
+        "current_capacity": 38.963091602474854,
+        "current_percentage": 11.132311886421387
     },
     {
         "id": "BIN-005",
         "location_id": "LOC-24022026-30561",
         "waste_type": "bio-degradable",
         "max_capacity": 400,
-        "current_capacity": 19.571389458438286,
-        "current_percentage": 4.892847364609572
+        "current_capacity": 16.40668775623973,
+        "current_percentage": 4.1016719390599325
     },
     {
         "id": "BIN-006",
         "location_id": "LOC-24022026-88734",
         "waste_type": "recyclable",
         "max_capacity": 200,
-        "current_capacity": 3.7297710866824776,
-        "current_percentage": 1.8648855433412388
+        "current_capacity": 9.44278487387654,
+        "current_percentage": 4.72139243693827
     },
     {
         "id": "BIN-007",
         "location_id": "LOC-24022026-41258",
         "waste_type": "bio-degradable",
         "max_capacity": 250,
-        "current_capacity": 38.327800963163845,
-        "current_percentage": 15.331120385265537
+        "current_capacity": 76.05786495143947,
+        "current_percentage": 30.42314598057579
     },
     {
         "id": "BIN-008",
         "location_id": "LOC-24022026-67902",
         "waste_type": "recyclable",
         "max_capacity": 300,
-        "current_capacity": 23.830952478122704,
-        "current_percentage": 7.943650826040901
+        "current_capacity": 9.938473440100516,
+        "current_percentage": 3.312824480033506
     },
     {
         "id": "BIN-009",
         "location_id": "LOC-24022026-22394",
         "waste_type": "bio-degradable",
         "max_capacity": 350,
-        "current_capacity": 21.809033940007932,
-        "current_percentage": 6.231152554287981
+        "current_capacity": 4.643597475043412,
+        "current_percentage": 1.3267421357266893
     },
     {
         "id": "BIN-010",
         "location_id": "LOC-24022026-55671",
         "waste_type": "recyclable",
         "max_capacity": 400,
-        "current_capacity": 104.1884393394714,
-        "current_percentage": 26.04710983486785
+        "current_capacity": 6.953428261553276,
+        "current_percentage": 1.738357065388319
     },
     {
         "id": "BIN-011",
         "location_id": "LOC-24022026-74183",
         "waste_type": "bio-degradable",
         "max_capacity": 200,
-        "current_capacity": 29.417407903355652,
-        "current_percentage": 14.708703951677826
+        "current_capacity": 64.82992083162299,
+        "current_percentage": 32.41496041581149
     },
     {
         "id": "BIN-012",
         "location_id": "LOC-24022026-19263",
         "waste_type": "recyclable",
         "max_capacity": 250,
-        "current_capacity": 51.1311580641241,
-        "current_percentage": 20.452463225649637
+        "current_capacity": 27.494790787086792,
+        "current_percentage": 10.997916314834717
     },
     {
         "id": "BIN-013",
         "location_id": "LOC-24022026-86420",
         "waste_type": "bio-degradable",
         "max_capacity": 300,
-        "current_capacity": 44.99542605567991,
-        "current_percentage": 14.998475351893303
+        "current_capacity": 39.75588449735113,
+        "current_percentage": 13.251961499117042
     },
     {
         "id": "BIN-014",
         "location_id": "LOC-24022026-33109",
         "waste_type": "recyclable",
         "max_capacity": 350,
-        "current_capacity": 60.39938767316632,
-        "current_percentage": 17.25696790661895
+        "current_capacity": 16.965064764728304,
+        "current_percentage": 4.8471613613509446
     },
     {
         "id": "BIN-015",
         "location_id": "LOC-24022026-90544",
         "waste_type": "bio-degradable",
         "max_capacity": 400,
-        "current_capacity": 77.50573473655813,
-        "current_percentage": 19.37643368413953
+        "current_capacity": 148.1365977221384,
+        "current_percentage": 37.0341494305346
     },
     {
         "id": "BIN-016",
         "location_id": "LOC-24022026-11875",
         "waste_type": "recyclable",
         "max_capacity": 200,
-        "current_capacity": 86.75315088964645,
-        "current_percentage": 43.376575444823224
+        "current_capacity": 58.1956065115824,
+        "current_percentage": 29.0978032557912
     },
     {
         "id": "BIN-017",
         "location_id": "LOC-24022026-60231",
         "waste_type": "bio-degradable",
         "max_capacity": 250,
-        "current_capacity": 150.5691363117496,
-        "current_percentage": 60.22765452469984
+        "current_capacity": 6.218044710936412,
+        "current_percentage": 2.487217884374565
     },
     {
         "id": "BIN-018",
         "location_id": "LOC-24022026-44792",
         "waste_type": "recyclable",
         "max_capacity": 300,
-        "current_capacity": 42.40478322545409,
-        "current_percentage": 14.134927741818029
+        "current_capacity": 65.68870969849382,
+        "current_percentage": 21.89623656616461
     },
     {
         "id": "BIN-019",
         "location_id": "LOC-24022026-78126",
         "waste_type": "bio-degradable",
         "max_capacity": 350,
-        "current_capacity": 61.66448021162763,
-        "current_percentage": 17.618422917607894
+        "current_capacity": 86.76887653948805,
+        "current_percentage": 24.79110758271087
     },
     {
         "id": "BIN-020",
         "location_id": "LOC-24022026-25980",
         "waste_type": "recyclable",
         "max_capacity": 400,
-        "current_capacity": 150.89849815779755,
-        "current_percentage": 37.72462453944939
+        "current_capacity": 15.507206411928724,
+        "current_percentage": 3.8768016029821806
     },
     {
         "id": "BIN-021",
         "location_id": "LOC-24022026-67453",
         "waste_type": "bio-degradable",
         "max_capacity": 200,
-        "current_capacity": 46.47903907073257,
-        "current_percentage": 23.239519535366284
+        "current_capacity": 40.382679266652836,
+        "current_percentage": 20.191339633326418
     },
     {
         "id": "BIN-022",
         "location_id": "LOC-24022026-39218",
         "waste_type": "recyclable",
         "max_capacity": 250,
-        "current_capacity": 27.69673994901518,
-        "current_percentage": 11.07869597960607
+        "current_capacity": 12.453897315928833,
+        "current_percentage": 4.981558926371534
     },
     {
         "id": "BIN-023",
         "location_id": "LOC-24022026-84067",
         "waste_type": "bio-degradable",
         "max_capacity": 300,
-        "current_capacity": 88.86347609503629,
-        "current_percentage": 29.62115869834543
+        "current_capacity": 66.18354147574489,
+        "current_percentage": 22.061180491914964
     },
     {
         "id": "BIN-024",
         "location_id": "LOC-24022026-51734",
         "waste_type": "recyclable",
         "max_capacity": 350,
-        "current_capacity": 103.95715269411768,
-        "current_percentage": 29.702043626890767
+        "current_capacity": 7.570575640574722,
+        "current_percentage": 2.163021611592778
     },
     {
         "id": "BIN-025",
         "location_id": "LOC-24022026-96311",
         "waste_type": "bio-degradable",
         "max_capacity": 400,
-        "current_capacity": 153.87920371050643,
-        "current_percentage": 38.46980092762661
+        "current_capacity": 85.51764231739944,
+        "current_percentage": 21.37941057934986
     }
 ]
