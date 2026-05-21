@@ -4,23 +4,19 @@
         "type": "bio-degradable",
         "capacity": 500,
         "status": "en-route",
-        "route": "Collecting Velachery Residential Area",
-        "lat": 12.945124313093592,
-        "lon": 80.22392747489779,
-        "available_capacity": 263.52620722615995,
+        "route": "Collecting Royapuram Fishing Harbour",
+        "lat": 13.1135,
+        "lon": 80.295,
+        "available_capacity": 227.41160652231963,
         "max_capacity": 500,
-        "target_lat": 12.9759,
-        "target_lon": 80.2212,
-        "target_bin_id": "BIN-012",
+        "target_lat": 13.1135,
+        "target_lon": 80.295,
+        "target_bin_id": "BIN-017",
         "target_type": "bin",
         "path_coords": [
             {
-                "lat": 12.9759,
-                "lon": 80.2212
-            },
-            {
-                "lat": 12.9759,
-                "lon": 80.2212
+                "lat": 13.1135,
+                "lon": 80.295
             }
         ]
     },
@@ -29,22 +25,26 @@
         "type": "recyclable",
         "capacity": 400,
         "status": "en-route",
-        "route": "Heading to Perungudi Transfer Station",
-        "lat": 12.958204234954732,
-        "lon": 80.24361940120704,
-        "available_capacity": 0.0,
+        "route": "Transporting to Koyambedu Bio-Gas Facility",
+        "lat": 13.095560050879849,
+        "lon": 80.2167000317999,
+        "available_capacity": 200.0,
         "max_capacity": 400,
-        "target_lat": 12.9665,
-        "target_lon": 80.2456,
-        "target_type": "segregation",
+        "target_lat": 13.069,
+        "target_lon": 80.208,
+        "target_type": "processing",
         "path_coords": [
             {
-                "lat": 12.9655,
-                "lon": 80.2456
+                "lat": 13.085,
+                "lon": 80.2101
             },
             {
-                "lat": 12.9665,
-                "lon": 80.2456
+                "lat": 13.0695,
+                "lon": 80.2085
+            },
+            {
+                "lat": 13.069,
+                "lon": 80.208
             }
         ]
     },
@@ -53,23 +53,23 @@
         "type": "hazardous",
         "capacity": 200,
         "status": "en-route",
-        "route": "Collecting Velachery Residential Area",
-        "lat": 12.915241437697864,
-        "lon": 80.22657582496593,
-        "available_capacity": 194.4157510001284,
+        "route": "Collecting Besant Nagar Beach",
+        "lat": 13.0067,
+        "lon": 80.257,
+        "available_capacity": 200,
         "max_capacity": 200,
-        "target_lat": 12.9759,
-        "target_lon": 80.2212,
-        "target_bin_id": "BIN-012",
+        "target_lat": 13.0003,
+        "target_lon": 80.2665,
+        "target_bin_id": "BIN-008",
         "target_type": "bin",
         "path_coords": [
             {
-                "lat": 12.9759,
-                "lon": 80.2212
+                "lat": 13.0003,
+                "lon": 80.2665
             },
             {
-                "lat": 12.9759,
-                "lon": 80.2212
+                "lat": 13.0003,
+                "lon": 80.2665
             }
         ]
     },
@@ -78,18 +78,23 @@
         "type": "e-waste",
         "capacity": 300,
         "status": "en-route",
-        "route": "Transporting to Adyar Recycling Center",
-        "lat": 13.0067,
-        "lon": 80.257,
-        "available_capacity": 150.0,
+        "route": "Collecting Phoenix Marketcity Velachery",
+        "lat": 12.990540608402412,
+        "lon": 80.21793617010137,
+        "available_capacity": 188.1721775217821,
         "max_capacity": 300,
-        "target_lat": 13.0067,
-        "target_lon": 80.257,
-        "target_type": "processing",
+        "target_lat": 12.9916,
+        "target_lon": 80.2177,
+        "target_bin_id": "BIN-004",
+        "target_type": "bin",
         "path_coords": [
             {
-                "lat": 13.0067,
-                "lon": 80.257
+                "lat": 12.9916,
+                "lon": 80.2177
+            },
+            {
+                "lat": 12.9916,
+                "lon": 80.2177
             }
         ]
     },
@@ -98,23 +103,30 @@
         "type": "multiple",
         "capacity": 800,
         "status": "en-route",
-        "route": "Collecting T Nagar Commercial Hub",
-        "lat": 13.046647478015911,
-        "lon": 80.2362109984908,
-        "available_capacity": 612.5184533649482,
+        "route": "Transporting to Koyambedu Bio-Gas Facility",
+        "lat": 13.127727976369357,
+        "lon": 80.24193235431879,
+        "available_capacity": 400.0,
         "max_capacity": 800,
-        "target_lat": 13.0418,
-        "target_lon": 80.2341,
-        "target_bin_id": "BIN-011",
-        "target_type": "bin",
+        "target_lat": 13.069,
+        "target_lon": 80.208,
+        "target_type": "processing",
         "path_coords": [
             {
-                "lat": 13.0418,
-                "lon": 80.2341
+                "lat": 13.121,
+                "lon": 80.2326
             },
             {
-                "lat": 13.0418,
-                "lon": 80.2341
+                "lat": 13.085,
+                "lon": 80.2101
+            },
+            {
+                "lat": 13.0695,
+                "lon": 80.2085
+            },
+            {
+                "lat": 13.069,
+                "lon": 80.208
             }
         ]
     }

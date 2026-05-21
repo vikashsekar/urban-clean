@@ -2,6 +2,36 @@ document.addEventListener("DOMContentLoaded", function () {
   const svg = document.getElementById("map-svg");
   const container = document.getElementById("map-container") || document.getElementById("mini-map");
   const detailPanel = document.getElementById("location-details");
+  // Create a group for applying zoom/pan transforms
+  const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+  g.setAttribute("id", "map-layer");
+  // Move any existing children into the group
+  while (svg.firstChild) { g.appendChild(svg.firstChild); }
+  svg.appendChild(g);
+  let scale = 1;
+  let translate = { x: 0, y: 0 };
+  let isPanning = false;
+  let start = { x: 0, y: 0 };
+  // Zoom with mouse wheel
+  svg.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    const delta = e.deltaY > 0 ? -0.1 : 0.1;
+    const newScale = Math.min(Math.max(0.5, scale + delta), 3);
+    const rect = svg.getBoundingClientRect();
+    const cx = e.clientX - rect.left;
+    const cy = e.clientY - rect.top;
+    translate.x = cx - (cx - translate.x) * (newScale / scale);
+    translate.y = cy - (cy - translate.y) * (newScale / scale);
+    scale = newScale;
+    updateTransform();
+  });
+  // Pan with mouse drag
+  svg.addEventListener('mousedown', (e) => { isPanning = true; start.x = e.clientX - translate.x; start.y = e.clientY - translate.y; });
+  svg.addEventListener('mousemove', (e) => { if (!isPanning) return; translate.x = e.clientX - start.x; translate.y = e.clientY - start.y; updateTransform(); });
+  svg.addEventListener('mouseup', () => { isPanning = false; });
+  svg.addEventListener('mouseleave', () => { isPanning = false; });
+  function updateTransform() { g.setAttribute('transform', `translate(${translate.x},${translate.y}) scale(${scale})`); }
+
   
   let mapData = { nodes: [], edges: [] };
   let dynamicNodes = [];

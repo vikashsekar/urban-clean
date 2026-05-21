@@ -48,7 +48,8 @@
           </tr>`;
           
         trucks.forEach(t => {
-          let perc = ((t.capacity - t.available) / t.capacity) * 100;
+          let available = t.available_capacity !== undefined ? t.available_capacity : (t.available !== undefined ? t.available : t.capacity);
+          let perc = ((t.capacity - available) / t.capacity) * 100;
           let dot = t.status === 'en-route' ? 'dot-red' : 'dot-green';
           html += `<tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
             <td style="padding: 1rem;"><strong>${t.id}</strong></td>
