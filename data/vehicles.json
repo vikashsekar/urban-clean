@@ -4,19 +4,23 @@
         "type": "bio-degradable",
         "capacity": 500,
         "status": "en-route",
-        "route": "Collecting Royapuram Fishing Harbour",
-        "lat": 13.1135,
-        "lon": 80.295,
-        "available_capacity": 227.41160652231963,
+        "route": "Collecting Anna Nagar Residential Area",
+        "lat": 13.0695,
+        "lon": 80.2085,
+        "available_capacity": 500,
         "max_capacity": 500,
-        "target_lat": 13.1135,
-        "target_lon": 80.295,
-        "target_bin_id": "BIN-017",
+        "target_lat": 13.085,
+        "target_lon": 80.2101,
+        "target_bin_id": "BIN-010",
         "target_type": "bin",
         "path_coords": [
             {
-                "lat": 13.1135,
-                "lon": 80.295
+                "lat": 13.085,
+                "lon": 80.2101
+            },
+            {
+                "lat": 13.085,
+                "lon": 80.2101
             }
         ]
     },
@@ -25,26 +29,19 @@
         "type": "recyclable",
         "capacity": 400,
         "status": "en-route",
-        "route": "Transporting to Koyambedu Bio-Gas Facility",
-        "lat": 13.095560050879849,
-        "lon": 80.2167000317999,
-        "available_capacity": 200.0,
+        "route": "Collecting Anna Nagar Residential Area",
+        "lat": 13.085,
+        "lon": 80.2101,
+        "available_capacity": 282.9541903432543,
         "max_capacity": 400,
-        "target_lat": 13.069,
-        "target_lon": 80.208,
-        "target_type": "processing",
+        "target_lat": 13.085,
+        "target_lon": 80.2101,
+        "target_bin_id": "BIN-010",
+        "target_type": "bin",
         "path_coords": [
             {
                 "lat": 13.085,
                 "lon": 80.2101
-            },
-            {
-                "lat": 13.0695,
-                "lon": 80.2085
-            },
-            {
-                "lat": 13.069,
-                "lon": 80.208
             }
         ]
     },
@@ -53,23 +50,19 @@
         "type": "hazardous",
         "capacity": 200,
         "status": "en-route",
-        "route": "Collecting Besant Nagar Beach",
-        "lat": 13.0067,
-        "lon": 80.257,
+        "route": "Collecting Koyambedu Bus Terminus (CMBT)",
+        "lat": 13.0695,
+        "lon": 80.2085,
         "available_capacity": 200,
         "max_capacity": 200,
-        "target_lat": 13.0003,
-        "target_lon": 80.2665,
-        "target_bin_id": "BIN-008",
+        "target_lat": 13.0695,
+        "target_lon": 80.2085,
+        "target_bin_id": "BIN-006",
         "target_type": "bin",
         "path_coords": [
             {
-                "lat": 13.0003,
-                "lon": 80.2665
-            },
-            {
-                "lat": 13.0003,
-                "lon": 80.2665
+                "lat": 13.0695,
+                "lon": 80.2085
             }
         ]
     },
@@ -78,23 +71,23 @@
         "type": "e-waste",
         "capacity": 300,
         "status": "en-route",
-        "route": "Collecting Phoenix Marketcity Velachery",
-        "lat": 12.990540608402412,
-        "lon": 80.21793617010137,
-        "available_capacity": 188.1721775217821,
+        "route": "Collecting Anna Nagar Residential Area",
+        "lat": 13.08442071629659,
+        "lon": 80.21004020297255,
+        "available_capacity": 300,
         "max_capacity": 300,
-        "target_lat": 12.9916,
-        "target_lon": 80.2177,
-        "target_bin_id": "BIN-004",
+        "target_lat": 13.085,
+        "target_lon": 80.2101,
+        "target_bin_id": "BIN-010",
         "target_type": "bin",
         "path_coords": [
             {
-                "lat": 12.9916,
-                "lon": 80.2177
+                "lat": 13.085,
+                "lon": 80.2101
             },
             {
-                "lat": 12.9916,
-                "lon": 80.2177
+                "lat": 13.085,
+                "lon": 80.2101
             }
         ]
     },
@@ -103,30 +96,23 @@
         "type": "multiple",
         "capacity": 800,
         "status": "en-route",
-        "route": "Transporting to Koyambedu Bio-Gas Facility",
-        "lat": 13.127727976369357,
-        "lon": 80.24193235431879,
-        "available_capacity": 400.0,
+        "route": "Collecting Nungambakkam Commercial Area",
+        "lat": 13.065589611701707,
+        "lon": 80.22298132809367,
+        "available_capacity": 690.059585889128,
         "max_capacity": 800,
-        "target_lat": 13.069,
-        "target_lon": 80.208,
-        "target_type": "processing",
+        "target_lat": 13.0604,
+        "target_lon": 80.2422,
+        "target_bin_id": "BIN-024",
+        "target_type": "bin",
         "path_coords": [
             {
-                "lat": 13.121,
-                "lon": 80.2326
+                "lat": 13.0604,
+                "lon": 80.2422
             },
             {
-                "lat": 13.085,
-                "lon": 80.2101
-            },
-            {
-                "lat": 13.0695,
-                "lon": 80.2085
-            },
-            {
-                "lat": 13.069,
-                "lon": 80.208
+                "lat": 13.0604,
+                "lon": 80.2422
             }
         ]
     }
